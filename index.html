@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Sederhana | Flexbox Layout</title>
+    <style>
+        /* General & Reset */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 1. Header & Site Title */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+
+        /* 2. Navigation Bar (Using Flexbox) */
+        nav {
+            background-color: #34495e;
+            padding: 10px 0;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            /* Flexbox: Container */
+            display: flex;
+            justify-content: center; /* Rata tengah item navigasi */
+            gap: 20px; /* Jarak antar item */
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            display: block;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+        
+        /* 3. Main Layout (Using Flexbox) */
+        .main-content-layout {
+            /* Flexbox: Container */
+            display: flex;
+            gap: 20px; /* Jarak antara main dan sidebar */
+            margin-top: 20px;
+        }
+
+        /* Main Article Area */
+        main {
+            flex: 3; /* Ambil 3/4 ruang */
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            /* Posisi relatif untuk anchor elemen absolut */
+            position: relative; 
+        }
+
+        article h2 {
+            color: #2c3e50;
+        }
+
+        /* Floated Image */
+        .article-image {
+            width: 150px;
+            height: auto;
+            margin: 0 15px 15px 0;
+            border-radius: 5px;
+            /* Requirement: Floated Image */
+            float: left; 
+        }
+
+        /* 4. Sidebar */
+        aside {
+            flex: 1; /* Ambil 1/4 ruang */
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        aside h3 {
+            color: #34495e;
+            border-bottom: 2px solid #bdc3c7;
+            padding-bottom: 5px;
+        }
+
+        aside ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        aside ul li a {
+            text-decoration: none;
+            color: #3498db;
+            display: block;
+            padding: 5px 0;
+        }
+        
+        /* 5. Positioned Element (Absolute) */
+        .new-badge {
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            /* Requirement: Positioned Element (Absolute) */
+            position: absolute; 
+            top: 0; /* Posisikan ke sudut kanan atas main */
+            right: 0;
+            transform: translate(10px, -10px); /* Geser sedikit keluar */
+            z-index: 10;
+        }
+        
+        /* 6. Footer */
+        footer {
+            background-color: #34495e;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            margin-top: 20px;
+        }
+
+        /* Clearfix for float containment */
+        article::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BLOG TEKNOLOGI KINI</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#">Beranda</a></li>
+            <li><a href="#">Review Gadget</a></li>
+            <li><a href="#">Tips Coding</a></li>
+            <li><a href="#">Tentang Kami</a></li>
+        </ul>
+    </nav>
+
+    <div class="container main-content-layout">
+        
+        <main>
+            <span class="new-badge">BARU</span>
+            
+            <article>
+                <h2>Masa Depan AI: Bagaimana Algoritma Mengubah Industri Kreatif</h2>
+                
+                <img src="d:\pemrogaman website\week 4\ilustrasi-ai-l-min.jpg" alt="Ilustrasi Kecerdasan Buatan membuat karya seni digital." class="article-image">
+                
+                <p>Kecerdasan Buatan (AI) telah lama menjadi topik hangat, namun dampaknya pada industri kreatif baru terasa beberapa tahun belakangan ini. Dari musik yang diciptakan oleh algoritma hingga karya seni visual yang dihasilkan dalam hitungan detik, AI bukan lagi sekadar alat bantu, melainkan mitra kreatif.</p>
+                
+                <p>Para ahli memprediksi bahwa dalam lima tahun ke depan, lebih dari 60% desain grafis dan konten video dasar akan dibantu atau sepenuhnya dihasilkan oleh sistem AI generatif. Meskipun ada kekhawatiran tentang orisinalitas, potensi AI untuk mendemokratisasi kreasi konten sangatlah besar.</p>
+                
+                <p>Tantangan utama saat ini adalah kerangka etika dan hak cipta. Ketika sebuah karya diciptakan oleh AI yang dilatih dengan jutaan data dari karya manusia, siapa yang berhak atas royalti? Diskusi ini sedang berlangsung intens di berbagai forum global, memicu perdebatan yang sehat tentang peran seniman di era digital.</p>
+                
+                <p>Baca selengkapnya tentang bagaimana teknologi *machine learning* membuka peluang baru bagi desainer independen dan studio kecil untuk bersaing dengan perusahaan besar.</p>
+            </article>
+
+            <article>
+                <h2>Review: Laptop Gaming Ultra-Tipis Tahun 2025</h2>
+                <p>Pasar laptop gaming semakin kompetitif. Kami menguji model terbaru yang menjanjikan performa *high-end* dalam bentuk yang ringkas...</p>
+            </article>
+        </main>
+
+        <aside>
+            <h3>Trending Topik</h3>
+            <ul>
+                <li><a href="#">Framework CSS Terbaik untuk 2025</a></li>
+                <li><a href="#">Keamanan Siber Pasca-Kuantum</a></li>
+                <li><a href="#">Transisi dari Python ke Rust</a></li>
+                <li><a href="#">Review Smartphone Lipat Terbaru</a></li>
+            </ul>
+
+            <h3>Arsip</h3>
+            <ul>
+                <li><a href="#">Oktober 2025</a></li>
+                <li><a href="#">September 2025</a></li>
+                <li><a href="#">Agustus 2025</a></li>
+            </ul>
+        </aside>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Blog Teknologi Kini. Hak Cipta Dilindungi.</p>
+    </footer>
+
+</body>
+</html>
